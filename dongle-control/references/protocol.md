@@ -6,10 +6,10 @@
 |---|---|
 | `led list` | 枚举匹配的厂商 HID 集合 |
 | `key list` | 显示款式确认状态、物理键名、列行和出厂值 |
-| `key use --variant HM-AItest-1` | 用户核对实体款式后记录确认 |
-| `key push --name K_S1 --key "Alt+Shift+T" --json` | 预览。用户明确要求写入时加 `--yes` |
-| `key push --name K_S1 --restore --json` | 预览出厂值。用户明确要求恢复时加 `--yes` |
-| `key push --col 0 --row 0 --key 0x6617 --json` | 用户给出确切矩阵位置时按坐标预览 |
+| `key use --variant HM-AItest-2` | 用户核对实体款式后记录确认 |
+| `key push --name K1 --key "Alt+Shift+T" --json` | 预览。用户明确要求写入时加 `--yes` |
+| `key push --name K1 --restore --json` | 预览出厂值。用户明确要求恢复时加 `--yes` |
+| `key push --col 4 --row 3 --key 0x6617 --json` | 用户给出确切矩阵位置时按坐标预览 |
 | `led send busy --yes` | 手动点灯，等待链路回包 |
 | `remote reset --json` | 预览弃用全部主机覆盖；明确要求重置时加 `--yes` |
 | `remote info --yes` | 查询遥控器 CS、版本等，需固件支持 `0x1F` |
@@ -18,7 +18,7 @@
 
 ## 单键重置
 
-用户明确要求恢复 K_S1 时执行 `key push --name K_S1 --restore --json --yes`，其他键替换键名。执行前核对款式、位置和表中的出厂值；未确认款式时先由用户核对实物，再用 `key use --variant <款式>` 记录。`--restore` 写回款式表记录的值，仅影响指定按键。只有回执 `outcome=saved` 表示已保存；`unknown` 时报告结果未知，不自动重发。整机弃用改键 map 使用下面的 `remote reset`，不能用卸载 Hook 或单键恢复代替。
+用户明确要求恢复 K1 时执行 `key push --name K1 --restore --json --yes`，其他键替换键名。执行前核对款式、位置和表中的出厂值；未确认款式时先由用户核对实物，再用 `key use --variant <款式>` 记录。`--restore` 写回款式表记录的值，仅影响指定按键。只有回执 `outcome=saved` 表示已保存；`unknown` 时报告结果未知，不自动重发。整机弃用改键 map 使用下面的 `remote reset`，不能用卸载 Hook 或单键恢复代替。
 
 ## 0x39 单键
 

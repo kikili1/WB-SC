@@ -25,17 +25,31 @@ MODIFIER_LABEL = ((0x1, "Ctrl"), (0x2, "Shift"), (0x4, "Alt"), (0x8, "Win"))
 # 遥控器款式 -> 物理按键位置表。位置是 (列, 行)，出厂值取自对应工程的
 # FACTORY_BLE_KEYS 与 rc_key.h。新增款式照抄一份结构即可，位置必须按实际 PCB 核对。
 # 行号即固件 rckey_row[] 下标（0~8），也就是 0x39 报文里的 row。
-DEFAULT_VARIANT = "HM-AItest-1"
+DEFAULT_VARIANT = "HM-AItest-2"
 
-# HM-AItest-1 的实测对应关系：按实物顺序逐键按下得到 "13279685"，即
-# 物理第1位->行0、第2位->行2、第3位->行1、第4位->行6、第5位->行8、
-# 第6位->行5、第7位->行7、第8位->行4；缺的那个位置是行3（PA1 触摸键），实物上没有可按的键。
-# logical = 该实体键在实物排布里的顺序号。
-# factory = 固件 rc_key.c 的 FACTORY_BLE_KEYS，即出厂码值（2026-11-11 起为
-# Ctrl+D / Enter / Backspace / 两个鼠标左键 / 两个鼠标右键 / 两个陀螺仪开关）。
+# 矩阵版位置与出厂值对应当前固件的 factory_ble_keys。
 VARIANTS = {
+    "HM-AItest-2": {
+        "note": "W306A 矩阵板，4 列 × 4 行及 C0 接地键",
+        "keys": {
+            "K1":    {"pos": (4, 3), "logical": 1, "factory": 0x6107, "note": "正面语音"},
+            "K2":    {"pos": (2, 2), "logical": 2, "factory": 0x0028, "note": "正面勾选 √"},
+            "K3":    {"pos": (4, 2), "logical": 3, "factory": 0x0029, "note": "正面删除"},
+            "K4":    {"pos": (2, 3), "logical": 4, "factory": 0x0021, "note": "左侧上键"},
+            "K5":    {"pos": (1, 2), "logical": 5, "factory": 0x0022, "note": "右侧上键"},
+            "K6":    {"pos": (3, 3), "logical": 6, "factory": 0x6107, "note": "左侧下键"},
+            "K7":    {"pos": (3, 2), "logical": 7, "factory": 0x0024, "note": "右侧下键"},
+            "K8":    {"pos": (1, 3), "logical": 8, "factory": 0x0025, "note": "方向环中央"},
+            "K9":    {"pos": (0, 1), "logical": 9, "factory": 0x661A, "note": "背面按键"},
+            "UP":    {"pos": (4, 0), "factory": 0x0052, "note": "方向上"},
+            "DOWN":  {"pos": (1, 0), "factory": 0x0051, "note": "方向下"},
+            "LEFT":  {"pos": (2, 0), "factory": 0x0050, "note": "方向左"},
+            "RIGHT": {"pos": (3, 0), "factory": 0x004F, "note": "方向右"},
+        },
+    },
     "HM-AItest-1": {
-        "note": "W306A 样机，1 列 9 行（PA02/PA12/PA11/PA01/PA05/PA04/PA03/PB00/PB01）",
+        # 旧直连版实测顺序 13279685，保留原坐标供已有配置使用。
+        "note": "W306A 旧直连板，1 列 9 行（PA02/PA12/PA11/PA01/PA05/PA04/PA03/PB00/PB01）",
         "keys": {
             "K_S1":    {"pos": (0, 0), "logical": 1, "factory": 0x6107, "note": "PA02 逻辑键1"},
             "K_S3":    {"pos": (0, 2), "logical": 2, "factory": 0x0028, "note": "PA11 逻辑键2"},
@@ -55,9 +69,16 @@ def variant_names():
     return sorted(VARIANTS)
 
 
+def canonical_variant(name):
+    """Resolve the previous ID for the same W306A matrix layout."""
+    if name == "HM-AItest-1-matrix":
+        return "HM-AItest-2"
+    return name
+
+
 def variant_keys(name=None):
     """取某款式的按键表；name 为空时用默认款式。"""
-    name = name or DEFAULT_VARIANT
+    name = canonical_variant(name) or DEFAULT_VARIANT
     if name not in VARIANTS:
         raise ValueError("未收录的遥控器款式 %r；已收录：%s"
                          % (name, "、".join(variant_names())))

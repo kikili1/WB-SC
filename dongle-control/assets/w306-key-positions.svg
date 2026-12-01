@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="750" viewBox="0 0 680 750" role="img" aria-labelledby="title description">
+  <title id="title">W306 遥控器按键位置</title>
+  <desc id="description">正面方向环标有上、下、左、右，中央为按键8，下方依次为语音按键1、勾选按键2、删除按键3。从正面看，遥控器左侧从上到下为按键4、6，右侧从上到下为按键5、7。按键9在背面。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+    .title { font-size: 32px; font-weight: 700; fill: #172333; }
+    .label { font-size: 18px; font-weight: 600; fill: #172333; }
+    .outline { fill: #fff; stroke: #27384b; stroke-width: 2.5; }
+    .button { fill: #f5f8fc; stroke: #364b63; stroke-width: 2; }
+    .accent { fill: #eaf3ff; stroke: #2d609a; stroke-width: 2; }
+    .icon { fill: none; stroke: #27384b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .leader { fill: none; stroke: #4b6683; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #4b6683; }
+  </style>
+  <defs>
+    <pattern id="grille" width="7" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#697b90"/>
+      <circle cx="5.5" cy="6" r="1.05" fill="#697b90"/>
+    </pattern>
+    <path id="direction-mark" d="M0 -5 L5 4 H-5 Z" fill="#27384b"/>
+  </defs>
+
+  <rect width="680" height="750" fill="#fff"/>
+  <text class="title" x="340" y="51" text-anchor="middle">W306 遥控器按键位置</text>
+  <path d="M38 72 H642" stroke="#ced8e3"/>
+
+  <g id="front-view" aria-label="正面" transform="translate(106 -55)">
+    <rect class="outline" x="124" y="155" width="220" height="605" rx="38"/>
+    <rect x="132" y="163" width="204" height="589" rx="31" fill="none" stroke="#d4dce6"/>
+    <rect class="button" x="144" y="172" width="180" height="45" rx="22.5"/>
+    <rect x="155" y="182" width="158" height="25" rx="12.5" fill="url(#grille)"/>
+
+    <g id="direction-pad">
+      <circle class="button" cx="234" cy="348" r="91"/>
+      <g id="direction-up">
+        <use href="#direction-mark" transform="translate(234 274)"/>
+        <text class="label" x="234" y="302" text-anchor="middle">上</text>
+      </g>
+      <g id="direction-down">
+        <use href="#direction-mark" transform="translate(234 422) rotate(180)"/>
+        <text class="label" x="234" y="406" text-anchor="middle">下</text>
+      </g>
+      <g id="direction-left">
+        <use href="#direction-mark" transform="translate(159 348) rotate(-90)"/>
+        <text class="label" x="177" y="354" text-anchor="middle">左</text>
+      </g>
+      <g id="direction-right">
+        <use href="#direction-mark" transform="translate(309 348) rotate(90)"/>
+        <text class="label" x="291" y="354" text-anchor="middle">右</text>
+      </g>
+    </g>
+
+    <g id="key-8">
+      <circle class="accent" cx="234" cy="348" r="31"/>
+      <text class="label" x="234" y="354" text-anchor="middle">按键8</text>
+    </g>
+
+    <rect x="156" y="451" width="156" height="281" rx="17" fill="#eef3f8" stroke="#27384b" stroke-width="2"/>
+    <path d="M176 457 H292" stroke="#67a9aa" stroke-width="2.5" stroke-linecap="round"/>
+    <g id="key-1">
+      <rect class="button" x="159" y="462" width="150" height="89" rx="9"/>
+      <g class="icon" transform="translate(234 506)">
+        <rect x="-5.5" y="-13" width="11" height="19" rx="5.5"/>
+        <path d="M-9 2 A9 9 0 0 0 9 2 M0 11 V16 M-5 16 H5"/>
+      </g>
+      <path class="leader" d="M309 506 H362"/>
+      <circle class="dot" cx="309" cy="506" r="3"/>
+      <text class="label" x="373" y="512">按键1 · 语音</text>
+    </g>
+    <g id="key-2">
+      <rect class="button" x="159" y="553" width="150" height="82" rx="8"/>
+      <path class="icon" d="M223 594 L230 601 L245 586"/>
+      <path class="leader" d="M309 594 H362"/>
+      <circle class="dot" cx="309" cy="594" r="3"/>
+      <text class="label" x="373" y="600">按键2 · √</text>
+    </g>
+    <g id="key-3">
+      <rect class="button" x="159" y="637" width="150" height="92" rx="10"/>
+      <path class="icon" d="M222 676 H246 M229 676 L231 672 H237 L239 676 M224 680 L227 694 H241 L244 680 M231 682 V690 M237 682 V690"/>
+      <path class="leader" d="M309 683 H362"/>
+      <circle class="dot" cx="309" cy="683" r="3"/>
+      <text class="label" x="373" y="689">按键3 · 删除</text>
+    </g>
+  </g>
+
+  <g id="side-key-labels" aria-label="侧键标线">
+    <g id="key-4">
+      <path class="leader" d="M230 320 H149"/>
+      <circle class="dot" cx="230" cy="320" r="3"/>
+      <text class="label" x="138" y="326" text-anchor="end">按键4</text>
+    </g>
+    <g id="key-5">
+      <path class="leader" d="M450 320 H531"/>
+      <circle class="dot" cx="450" cy="320" r="3"/>
+      <text class="label" x="542" y="326">按键5</text>
+    </g>
+    <g id="key-6">
+      <path class="leader" d="M230 390 H149"/>
+      <circle class="dot" cx="230" cy="390" r="3"/>
+      <text class="label" x="138" y="396" text-anchor="end">按键6</text>
+    </g>
+    <g id="key-7">
+      <path class="leader" d="M450 390 H531"/>
+      <circle class="dot" cx="450" cy="390" r="3"/>
+      <text class="label" x="542" y="396">按键7</text>
+    </g>
+  </g>
+  <text id="key-9" class="label" x="542" y="173">按键9 · 背面</text>
+</svg>

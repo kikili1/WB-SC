@@ -140,17 +140,18 @@ def execute(args):
             return 0
 
         config = receiver_led.read_config()
-        variant = args.variant or config.get('variant') or keymap_rc.DEFAULT_VARIANT
+        saved_variant = keymap_rc.canonical_variant(config.get('variant'))
+        variant = args.variant or saved_variant or keymap_rc.DEFAULT_VARIANT
         keys = keymap_rc.variant_keys(variant)
 
         if args.operation == 'list':
             print('遥控器款式：%s  （%s）' % (variant, keymap_rc.VARIANTS[variant]['note']))
-            confirmed = config.get('variant') == variant and config.get('variant_confirmed') is True
+            confirmed = saved_variant == variant and config.get('variant_confirmed') is True
             print('款式确认：%s' % ('已确认' if confirmed else '待确认'))
             for name, item in keys.items():
                 col, row = item['pos']
                 print('%-8s 逻辑%-2s C%d/R%d  出厂 0x%04X  %-14s %s' % (
-                    name, item.get('logical', '?'), col, row, item['factory'],
+                    name, item.get('logical', '-'), col, row, item['factory'],
                     keymap_rc.describe(item['factory']), item['note']))
             return 0
 
@@ -159,7 +160,7 @@ def execute(args):
         if args.name and args.name not in keys:
             raise ValueError('款式 %s 未收录按键 %r；可用：%s'
                              % (variant, args.name, '、'.join(keys)))
-        confirmed = config.get('variant') == variant and config.get('variant_confirmed') is True
+        confirmed = saved_variant == variant and config.get('variant_confirmed') is True
         if args.yes and args.name and not confirmed and not args.allow_unconfirmed:
             raise ValueError('款式 %s 尚未确认，按名字改键可能改到错误的物理键；'
                              '先跑 key use --variant %s 确认，或改用 --col/--row，'
@@ -196,16 +197,16 @@ def configure(parser):
     sub = parser.add_subparsers(dest='operation', required=True)
 
     p = sub.add_parser('list', help='列出该款式的键位与出厂键值')
-    p.add_argument('--variant', choices=keymap_rc.variant_names(), help='遥控器款式，默认取 config.json')
+    p.add_argument('--variant', type=keymap_rc.canonical_variant, choices=keymap_rc.variant_names(), help='遥控器款式，默认取 config.json')
     p.set_defaults(func=execute)
 
     p = sub.add_parser('use', help='记录当前遥控器款式')
-    p.add_argument('--variant', choices=keymap_rc.variant_names(), required=True)
+    p.add_argument('--variant', type=keymap_rc.canonical_variant, choices=keymap_rc.variant_names(), required=True)
     p.set_defaults(func=execute)
 
     p = sub.add_parser('push', help='推送单个键值到指定键位')
-    p.add_argument('--variant', choices=keymap_rc.variant_names(), help='遥控器款式，默认取 config.json')
-    p.add_argument('--name', help='物理键名，如 K_S1（按款式查表，见 key list）')
+    p.add_argument('--variant', type=keymap_rc.canonical_variant, choices=keymap_rc.variant_names(), help='遥控器款式，默认取 config.json')
+    p.add_argument('--name', help='物理键名，如 K1（按款式查表，见 key list）')
     p.add_argument('--col', type=int, help='列号 0~6（与 --name 二选一）')
     p.add_argument('--row', type=int, help='行号 0~8（固件 KEYMAP_ROWS=9）')
     value = p.add_mutually_exclusive_group(required=True)

@@ -70,15 +70,36 @@
 
 按键的**物理位置**随款式变化，键值编码不变。款式记录在 `~/.workbuddy/wb-sc/config.json` 的 `variant` 字段，用 `wbsc.py key use --variant <款式>` 切换；表在 `scripts/keymap_rc.py` 的 `VARIANTS`。
 
-`variant_confirmed` 表示该款式的位置已在实物上核对过。新装机写 `false`，此时 `key push --name` 会拒绝执行（避免按别的款式位置改错键），`key use` 之后置 `true`。老配置没有该字段时按已确认处理。
+`variant_confirmed` 表示该款式的位置已在实物上核对过。新装机写 `false`，此时 `key push --name` 可预览，实际写入按现有确认流程执行。`key use` 之后置 `true`。缺少该字段的老配置按未确认处理。
 
 | 款式 | 说明 | 收录状态 |
 |---|---|---|
-| `HM-AItest-1` | W306A 样机，1 列 9 行（PA02/PA12/PA11/PA01/PA05/PA04/PA03/PB00/PB01） | 已收录，默认款式 |
+| `HM-AItest-2` | W306A 矩阵版，4 列 × 4 行及 C0 接地键 | 默认款式 |
+| `HM-AItest-1` | W306A 旧直连版，1 列 9 行 | 兼容已有配置 |
 
 其他款式待补充：新增时照抄 `VARIANTS` 的结构，位置必须按实际 PCB/按键排布核对，不能从其他款式照抄。
 
-## W306A 键位与键值（HM-AItest-1）
+## W306A 矩阵版（HM-AItest-2）
+
+按键编号和外壳位置见 [按键位置图](../../dongle-control/assets/w306-key-positions.svg)。协议坐标和出厂值对应当前 W306 源码的 `rc_key.h` 和 `rc_key.c` 的 `factory_ble_keys`。C0 接地，C1–C4 分别为 PA03、PA02、PA01、PB06，R0–R3 分别为 PA04、PB05、PA06、PA05。矩阵表按位置寻址，因此同为 Ctrl+D 的 K1 和 K6 仍是两个独立按键。
+
+| 键名 | 实物位置 | 位置 | 出厂码值 | 出厂功能 |
+|---|---|---|---|---|
+| K1 | 正面语音 | C4/R3 | 0x6107 | Ctrl+D |
+| K2 | 正面勾选 √ | C2/R2 | 0x0028 | Enter |
+| K3 | 正面删除 | C4/R2 | 0x0029 | Esc |
+| K4 | 左侧上 | C2/R3 | 0x0021 | 4 |
+| K5 | 右侧上 | C1/R2 | 0x0022 | 5 |
+| K6 | 左侧下 | C3/R3 | 0x6107 | Ctrl+D |
+| K7 | 右侧下 | C3/R2 | 0x0024 | 7 |
+| K8 | 方向环中央 | C1/R3 | 0x0025 | 8 |
+| K9 | 背面 | C0/R1 | 0x661A | Alt+Shift+W |
+| UP | 方向上 | C4/R0 | 0x0052 | Up |
+| DOWN | 方向下 | C1/R0 | 0x0051 | Down |
+| LEFT | 方向左 | C2/R0 | 0x0050 | Left |
+| RIGHT | 方向右 | C3/R0 | 0x004F | Right |
+
+## W306A 旧直连版（HM-AItest-1）
 
 实物为 **1 列 9 行**，行号就是固件 `rc_key.h` 的 `rckey_row[]` 下标，也是 0x39 报文里的 row 字节。
 逻辑键号来自实测：按实物顺序逐键按下收到 `13279685`，即

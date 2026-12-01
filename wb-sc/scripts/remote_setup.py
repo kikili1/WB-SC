@@ -12,6 +12,8 @@ import subprocess
 import sys
 import uuid
 
+from keymap_rc import DEFAULT_VARIANT
+
 import hook_profiles
 
 VERSION = '0.6.1'
@@ -211,13 +213,13 @@ def operate(action, yes=False, home=None, source=None, agent='workbuddy', hook_f
             raise OSError('WB-SC receiver hooks support Windows and macOS only')
         if agent == 'workbuddy' and any(v for k, v in settings.get('enabledPlugins', {}).items() if k.startswith('workbuddy-status-led@')):
             raise ValueError('Disable the old workbuddy-status-led plugin first to avoid duplicate hooks')
-        # 款式默认 HM-AItest-1，但未确认：别人拿到的可能是别的排布，
+        # 默认款式初始未确认：别人拿到的可能是别的排布，
         # 未确认时 key push --name 会拒绝，避免照着样机位置改错键。
         config_path = root / 'config.json'
         config = load(config_path, {}) if config_path.exists() else load(
             home / '.workbuddy/wb-sc/config.json',
             {'vid': '1915', 'pid': '1025', 'path': None,
-             'variant': 'HM-AItest-1', 'variant_confirmed': False})
+             'variant': DEFAULT_VARIANT, 'variant_confirmed': False})
         validate_config(config)
         if inspect(home, source, agent, hook_file)['ready']:
             print('WB-SC hooks already current. Receiver config: %s' % config_path)
